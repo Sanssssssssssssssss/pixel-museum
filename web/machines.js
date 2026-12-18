@@ -1,0 +1,34 @@
+'use strict';
+// Small hardware studies, drawn on a 64 × 44 grid.
+const machineArt=(()=>{
+ const ink='#1b3038',shadow='#394754',grey='#87939c',silver='#b3bdc6',light='#e2e3dc',white='#fff9e8',teal='#609887',red='#c44a3b',wine='#843447',gold='#f0ae3b',blue='#4289c4';
+ const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+ const slab=(x,y,w,h,c,r=1)=>rect(x+r,y,w-2*r,h,c)+rect(x,y+r,w,h-2*r,c);
+ const repeat=(n,paint)=>Array.from({length:n},(_,i)=>paint(i)).join('');
+ const cross=(x,y,c=ink)=>rect(x-4,y-1,9,3,c)+rect(x-1,y-4,3,9,c)+rect(x-1,y-1,2,2,shadow);
+ const dot=(x,y,c)=>slab(x-2,y-2,5,5,ink)+slab(x-1,y-1,3,3,c);
+ const lightbar=(x,y)=>[red,blue,gold,teal].map((c,i)=>rect(x+3*i,y,2,2,c)).join('');
+ const base=(x,y,w,h,c,d,r=2,depth=5)=>slab(x,y,w,h,ink,r)+slab(x+1,y+1,w-2,h-2,d,Math.max(1,r-1))+slab(x+1,y+1,w-2,h-depth-1,c,Math.max(1,r-1));
+ const lid=(x,y,w,h,c)=>rect(x+4,y,w-8,h,c)+rect(x+2,y+1,w-4,h-2,c)+rect(x+1,y+2,w-2,h-4,c)+rect(x,y+4,w,h-8,c);
+ const slots=(x,y,n=2)=>repeat(n,i=>slab(x+12*i,y,10,4,ink)+rect(x+1+12*i,y+1,8,1,grey));
+ const gb=(color=false)=>base(21,4,22,35,color?'#784eae':light,color?'#50347b':grey,2,3)+rect(23,5,18,1,color?'#bd96db':white)+slab(23,8,18,14,shadow)+rect(26,10,12,10,ink)+rect(27,11,10,8,color?'#8bd7c9':'#a8bf78')+rect(24,13,1,1,red)+cross(27,27)+dot(35,28,color?ink:wine)+dot(39,25,color?ink:wine)+rect(29,33,3,1,shadow)+rect(33,32,3,1,shadow)+repeat(3,i=>rect(36+2*i,35-i,1,2,grey));
+ const pics={
+  N64:()=>slab(13,9,38,24,ink,3)+slab(10,12,44,22,ink,3)+slab(11,13,42,17,shadow,2)+slab(14,10,36,13,'#53616b',2)+rect(18,10,28,1,grey)+slab(19,12,26,5,ink)+rect(21,15,22,1,grey)+base(21,5,22,10,silver,grey,2,2)+rect(24,6,16,1,light)+rect(26,8,12,5,ink)+rect(27,9,10,2,teal)+rect(30,9,3,3,gold)+slab(17,18,30,8,shadow)+slab(23,19,18,5,ink)+rect(24,20,16,3,'#51636f')+rect(25,20,14,1,grey)+rect(12,21,4,4,ink)+rect(12,21,4,2,silver)+slab(48,21,4,4,ink)+rect(48,22,4,1,silver)+rect(11,27,42,1,'#53616b')+repeat(4,i=>{const x=14+i*10+(i>1?2:0);return slab(x,27,5,5,silver)+slab(x+1,28,3,3,ink)})+rect(30,27,4,5,silver)+rect(30,28,2,3,teal)+rect(32,28,1,2,blue)+rect(31,32,2,1,red),
+  PS1:()=>base(10,9,44,26,'#c4cacf',grey,2,7)+rect(12,10,40,1,light)+lid(20,11,24,14,'#788793')+lid(21,11,22,13,'#e6e9e3')+lid(21,12,22,12,'#cdd3d7')+rect(30,17,4,2,red)+rect(30,18,2,3,red)+rect(28,20,2,1,gold)+rect(32,20,4,1,blue)+slab(13,19,5,5,grey)+slab(13,19,5,4,light)+slab(46,19,5,5,grey)+slab(46,19,5,4,light)+rect(14,15,3,2,teal)+rect(12,26,40,1,white)+repeat(2,i=>rect(16+i*17,28,15,1,shadow)+slab(17+i*17,30,13,3,ink)+rect(18+i*17,31,11,1,silver)),
+  SFC:()=>base(10,8,44,27,light,grey,3,6)+rect(15,9,34,1,white)+slab(18,11,28,9,silver)+rect(19,13,26,3,shadow)+rect(20,14,24,1,ink)+rect(21,16,22,1,white)+rect(18,21,28,6,grey)+rect(26,21,12,6,silver)+rect(27,23,10,1,grey)+rect(27,25,10,1,grey)+rect(18,21,5,4,'#595486')+rect(41,21,5,4,'#595486')+rect(18,21,5,1,'#9e94cb')+rect(41,21,5,1,'#9e94cb')+rect(47,12,2,2,red)+rect(49,11,2,2,blue)+rect(47,15,2,2,gold)+rect(49,14,2,2,teal)+rect(13,28,38,1,white)+slots(21,29)+rect(14,30,2,1,red),
+  MD:()=>base(8,9,48,26,'#3f4c57','#253840',3,7)+rect(12,10,40,1,'#69747d')+lid(14,10,30,17,ink)+lid(16,11,26,15,'#59616b')+lid(17,12,24,13,'#2d3845')+slab(18,15,22,4,ink)+rect(20,17,18,1,grey)+rect(26,21,6,1,gold)+rect(11,20,2,5,ink)+rect(10,22,4,1,light)+repeat(5,i=>rect(46,13+i*2,7,1,ink))+rect(44,25,9,2,red)+rect(11,28,42,1,shadow)+slots(18,29)+rect(50,29,2,1,red),
+  FC:()=>base(11,9,42,26,'#f6e5bf',wine,2,7)+rect(12,24,40,4,wine)+rect(14,11,36,2,white)+rect(18,13,28,5,wine)+rect(20,14,24,2,ink)+rect(23,6,18,10,ink)+rect(24,7,16,8,'#e89b3a')+rect(27,8,10,5,white)+rect(28,9,8,3,'#57a4a8')+rect(20,20,5,3,red)+rect(39,20,5,3,red)+rect(30,19,4,6,gold)+rect(16,26,32,1,gold)+rect(25,29,14,4,ink)+rect(26,30,12,1,silver)+repeat(2,i=>base(6+45*i,14,7,18,wine,red,1,2)+rect(8+45*i,17,3,9,gold)+rect(9+45*i,18,1,5,ink)+rect(9+45*i,25,1,1,ink)),
+  GBA:()=>slab(11,12,42,21,ink,3)+slab(7,14,50,15,ink,3)+slab(8,15,48,13,'#6261ae',2)+slab(12,13,40,18,'#878ad8',2)+rect(12,12,8,2,light)+rect(44,12,8,2,light)+rect(22,13,20,1,'#c7cbff')+slab(20,15,24,15,ink)+rect(23,17,18,11,'#9edbd3')+rect(23,24,18,4,'#54a881')+rect(25,19,4,1,white)+rect(32,23,4,3,'#176c6a')+rect(35,21,3,4,'#176c6a')+rect(30,23,2,2,red)+cross(14,21)+dot(47,23,light)+dot(52,20,light)+rect(14,27,2,1,white)+rect(17,27,2,1,white)+repeat(3,i=>rect(46+i*2,26,1,2,shadow)),
+  GB:()=>gb(),GBC:()=>gb(true),
+  PSP:()=>base(5,11,54,23,'#273941',shadow,5,3)+rect(11,12,42,1,silver)+slab(17,14,30,16,ink)+rect(18,15,28,13,'#618ec2')+rect(18,24,28,4,'#305791')+repeat(7,i=>rect(18+i*4,21+Math.round(2*Math.sin(i)),4,1,'#cae6e4'))+cross(12,20,silver)+slab(10,26,4,4,grey)+[[-3,0],[0,-3],[0,3],[3,0]].map(([x,y])=>slab(51+x,20+y,3,3,silver)).join('')+repeat(4,i=>rect(25+i*4,30,2,1,grey)),
+  DC:()=>base(13,7,38,28,light,silver,3,7)+lid(20,9,24,15,grey)+lid(21,9,22,14,white)+lid(22,10,20,13,light)+slab(29,13,6,6,red)+slab(30,14,4,4,light)+rect(32,15,3,2,red)+rect(33,16,1,1,light)+slab(16,21,4,4,silver)+slab(44,21,4,4,silver)+slab(30,24,4,2,'#ef8240')+rect(15,27,34,1,white)+repeat(4,i=>slab(17+i*8,29,6,4,shadow)+rect(18+i*8,30,4,1,ink)),
+  PS2:()=>base(10,8,44,27,'#303948',ink,1,10)+rect(12,10,40,1,shadow)+rect(19,15,14,2,blue)+rect(22,17,9,1,'#695ac6')+repeat(3,i=>rect(12,26+i*3,38,1,shadow))+rect(25,24,23,5,ink)+rect(35,26,2,1,red)+rect(13,25,9,3,ink)+rect(13,30,9,3,ink)+rect(49,25,2,1,teal)+rect(49,28,2,1,blue),
+  NGC:()=>base(16,8,32,28,'#8479bc','#544891',2,16)+lid(21,9,22,10,ink)+rect(29,13,6,1,light)+rect(19,16,2,2,silver)+rect(44,16,2,2,silver)+slab(18,21,28,9,silver)+repeat(4,i=>slab(20+i*6,23,5,5,ink)+rect(21+i*6,24,2,2,shadow))+rect(19,31,11,2,ink)+rect(34,31,11,2,ink),
+  NDS:()=>base(14,5,36,18,light,grey,2,2)+rect(21,7,22,13,ink)+rect(22,8,20,11,'#88c9d8')+rect(22,16,20,3,teal)+base(11,22,42,15,white,grey,2,3)+rect(21,23,22,10,shadow)+rect(22,24,20,8,'#d1eee5')+rect(24,25,9,2,teal)+rect(24,29,15,1,blue)+cross(16,28,grey)+lightbar(43,27),
+  Wii:()=>slab(17,32,30,5,grey)+rect(18,33,28,2,silver)+base(25,4,14,30,white,silver,1,2)+rect(26,5,3,27,light)+rect(30,6,3,25,blue)+rect(31,7,1,23,ink)+rect(35,7,2,2,teal)+rect(35,11,2,2,silver)+rect(35,27,2,2,silver)
+ };
+ return p=>{
+  let content=(Object.hasOwn(pics,p)?pics[p]():null)||base(18,6,28,30,silver,grey,2,3)+slab(21,10,22,18,ink)+rect(23,12,18,14,teal)+rect(25,14,14,10,light)+cross(32,19)+lightbar(26,30);
+  return `<svg class="machineArt" aria-hidden="true" viewBox="0 0 64 44" shape-rendering="crispEdges">${slab(11,35,42,3,'#21382821')}<g class="unit">${content}</g></svg>`
+ }
+})();

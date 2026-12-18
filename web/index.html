@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素馆 · 我的游戏中心</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="look.css"><link rel="stylesheet" href="touch.css"><link rel="stylesheet" href="museum.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="showroom.css"><link rel="stylesheet" href="series.css"><link rel="stylesheet" href="desktop.css"><link rel="icon" href="data:,"></head>
+<body><header><div class="wrap top">
+<button class="brand" data-do="tab" data-id="home"><svg viewBox="0 0 30 28" width="41" height="40" shape-rendering="crispEdges"><path fill="#172f2e" d="M4 1h20v3h3v20h-3v3H4v-3H1V4h3z"/><path fill="#ffbb47" d="M5 3h17v2h3v17h-3v3H5v-3H3V5h2z"/><path fill="#e77339" d="M22 6h3v16h-3v3H5v-3h17z"/><path fill="#172f2e" d="M6 6h15v11H6zm0 14h4v2H6zm12-1h2v2h-2zm-4 0h2v2h-2z"/><path fill="#cbffe0" d="M9 9h2v3H9zm7 0h2v3h-2zm-5 4h5v1h-5z"/></svg>像素馆</button>
+<nav id="nav"></nav>
+<label class="search" id="find"><input id="query" placeholder="搜索馆藏" type="search" maxlength="80" aria-label="搜索游戏"><kbd>/</kbd></label>
+<div class="tools"><button data-do="downloads" class="square" id="downloads" aria-label="下载进度" title="下载进度"></button><button data-do="tools" class="square" id="settings" title="选择游戏目录" aria-label="选择游戏目录"></button></div>
+</div></header>
+<main class="wrap" id="root"><p class="wait">正在打开你的游戏柜…</p></main>
+<footer class="wrap"><span id="stat">像素馆</span><button data-do="exit">退出游戏中心</button></footer>
+<dialog id="dialog"></dialog><div role="status" id="toast"></div>
+<script src="kit.js"></script>
+<script src="motion.js"></script>
+<script src="machines.js"></script>
+<script src="base.js"></script>
+<script src="shelves.js"></script>
+<script src="series.js"></script>
+<script src="app.js"></script>
+<script src="events.js"></script>
+</body></html>
