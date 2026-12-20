@@ -34,6 +34,9 @@ subprocess.run([*args, str(root / "run.py")], check=True, cwd=root)
 app = dist / "PixelMuseum"
 for file in ["THIRD_PARTY_NOTICES.txt", "README.md", "README.en.md"]:
     shutil.copyfile(root / file, app / file)
+(app / "docs").mkdir(exist_ok=True)
+for file in ["guide.md", "preview.png", "museum-at-night.webp"]:
+    shutil.copyfile(root / "docs" / file, app / "docs" / file)
 python = Path(sys.base_prefix)
 shutil.copyfile(python / "LICENSE.txt", app / "PYTHON-LICENSE.txt")
 for src in (python / "tcl").glob("*/license.terms"):

@@ -7,7 +7,7 @@ ALLOWED = re.compile(
     r"(?:\.gitignore|\.gitattributes|\.github/workflows/check\.yml|"
     r"README(?:\.en)?\.md|THIRD_PARTY_NOTICES\.txt|run\.py|start\.cmd|"
     r"scripts/(?:audit|package)\.py|tests/test_\w+\.py|"
-    r"pixelmuseum/(?:\w+\.py|families\.tsv)|docs/(?:guide\.md|preview\.png)|"
+    r"pixelmuseum/(?:\w+\.py|families\.tsv)|docs/(?:guide\.md|preview\.png|museum-at-night\.webp)|"
     r"ui/(?:build\.mjs|package(?:-lock)?\.json|elements\.js|embla-LICENSE\.txt)|"
     r"web/[\w.-]+\.(?:js|css|html|svg))"
 )
@@ -34,6 +34,6 @@ for name in filter(bool, names):
     data = git("show", ":" + name)
     if len(data) > 2_000_000 or SENSITIVE.search(data):
         raise SystemExit(f"Manual review needed: {name}")
-    if name != "docs/preview.png":
+    if name not in {"docs/preview.png", "docs/museum-at-night.webp"}:
         data.decode("utf8")
 print(f"Checked {len(names) - 1} tracked files.")

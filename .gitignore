@@ -25,6 +25,7 @@
 !/docs/
 !/docs/*.md
 !/docs/preview.png
+!/docs/museum-at-night.webp
 !/.github/
 !/.github/workflows/
 !/.github/workflows/check.yml
