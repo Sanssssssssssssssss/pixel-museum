@@ -32,7 +32,7 @@ for src, dest in extra:
     args.extend(["--add-data", str(root / src) + ";" + dest])
 subprocess.run([*args, str(root / "run.py")], check=True, cwd=root)
 app = dist / "PixelMuseum"
-for file in ["THIRD_PARTY_NOTICES.txt", "README.md", "README.en.md"]:
+for file in ["LICENSE", "THIRD_PARTY_NOTICES.txt", "README.md", "README.en.md"]:
     shutil.copyfile(root / file, app / file)
 (app / "docs").mkdir(exist_ok=True)
 for file in ["guide.md", "preview.png", "museum-at-night.webp"]:

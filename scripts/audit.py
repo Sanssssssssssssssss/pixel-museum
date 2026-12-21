@@ -5,7 +5,7 @@ from pathlib import Path
 
 ALLOWED = re.compile(
     r"(?:\.gitignore|\.gitattributes|\.github/workflows/check\.yml|"
-    r"README(?:\.en)?\.md|THIRD_PARTY_NOTICES\.txt|run\.py|start\.cmd|"
+    r"README(?:\.en)?\.md|LICENSE|THIRD_PARTY_NOTICES\.txt|run\.py|start\.cmd|"
     r"scripts/(?:audit|package)\.py|tests/test_\w+\.py|"
     r"pixelmuseum/(?:\w+\.py|families\.tsv)|docs/(?:guide\.md|preview\.png|museum-at-night\.webp)|"
     r"ui/(?:build\.mjs|package(?:-lock)?\.json|elements\.js|embla-LICENSE\.txt)|"

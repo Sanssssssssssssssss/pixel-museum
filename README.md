@@ -57,4 +57,8 @@ python run.py --data "./museum-data" --library "./RetroGames"
 
 开发检查用 `python -m unittest discover -s tests -v`。前端组件已随源码提供，修改界面后在 `ui/` 下依次运行 `npm ci` 和 `node build.mjs`。
 
-[Windows 打包说明](docs/guide.md#打包) · [第三方声明](THIRD_PARTY_NOTICES.txt)
+[Windows 打包说明](docs/guide.md#打包)
+
+## 许可证
+
+像素馆的原创代码和文档采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。前端依赖等第三方组件保留各自的许可证，详见[第三方声明](THIRD_PARTY_NOTICES.txt)。

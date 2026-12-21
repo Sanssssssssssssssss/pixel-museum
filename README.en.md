@@ -59,4 +59,8 @@ python run.py --data "./museum-data" --library "./RetroGames"
 
 Run `python -m unittest discover -s tests -v` for the test suite. The repository includes the built frontend. After editing the UI, run `npm ci` and then `node build.mjs` inside `ui/`.
 
-[Windows packaging (中文)](docs/guide.md#打包) · [Third party notices](THIRD_PARTY_NOTICES.txt)
+[Windows packaging (中文)](docs/guide.md#打包)
+
+## License
+
+Pixel Museum’s original code and documentation are available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Third-party components retain their own licenses, listed in the [third-party notices](THIRD_PARTY_NOTICES.txt).
